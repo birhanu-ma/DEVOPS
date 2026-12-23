@@ -21,7 +21,7 @@ jobs:
           port: ${{ secrets.SERVER_PORT || 22 }}
           script: |
             # Navigate to your project directory on the server
-            cd /home/${{ secrets.SERVER_USER }}/DEVOPS || cd /var/www/devops || cd ~/DEVOPS
+            cd /home/brsh/DEVOPS || cd ~/DEVOPS
             
             # Pull latest changes from git
             git pull origin master

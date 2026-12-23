@@ -17,7 +17,9 @@ export async function GET(
     }
 
     const forceDownload = request.nextUrl.searchParams.get('download') === '1';
-    const isInlineType = stored.mimeType.startsWith('image/') || stored.mimeType === 'application/pdf';
+    const isSafeInlineImage =
+      stored.mimeType.startsWith('image/') && stored.mimeType !== 'image/svg+xml';
+    const isInlineType = isSafeInlineImage || stored.mimeType === 'application/pdf';
     const dispositionType = forceDownload || !isInlineType ? 'attachment' : 'inline';
 
     // Strip the UUID prefix when presenting the download filename.
