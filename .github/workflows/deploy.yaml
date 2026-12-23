@@ -32,9 +32,9 @@ jobs:
             # Build the Next.js application
             npm run build
             
-            # Restart the application using local PM2
-            if npx pm2 list | grep -q "devops-app"; then
-              npx pm2 reload devops-app
+            # Restart the application using PM2 (if configured) or reload service
+            if pm2 list | grep -q "devops-app"; then
+              pm2 reload devops-app
             else
-              npx pm2 start npm --name "devops-app" -- start
+              pm2 start npm --name "devops-app" -- start
             fi
