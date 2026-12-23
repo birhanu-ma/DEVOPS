@@ -20,6 +20,9 @@ jobs:
           key: ${{ secrets.SERVER_SSH_KEY }}
           port: ${{ secrets.SERVER_PORT || 22 }}
           script: |
+            # Load user environment PATH
+            export PATH=$PATH:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin
+            
             # Navigate to your project directory on the server
             cd ~/brsh/DEVOPS || cd /home/brsh/brsh/DEVOPS
             
@@ -32,7 +35,7 @@ jobs:
             # Build the Next.js application
             npm run build
             
-            # Restart the application using PM2 (if configured) or reload service
+            # Restart the application using PM2
             if pm2 list | grep -q "devops-app"; then
               pm2 reload devops-app
             else
